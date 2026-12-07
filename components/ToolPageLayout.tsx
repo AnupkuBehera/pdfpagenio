@@ -14,13 +14,14 @@ export interface ToolPageLayoutProps {
 }
 
 interface UITextEntry {
+  homeLabel: string;
   howTo: (name: string) => string;
   faq: string;
   related: string;
   availableLanguages: string;
   trustBadge: string;
   steps: [string, string, string];
-  benefits?: {
+  benefits: {
     instantTitle: string;
     instantDesc: string;
     privacyTitle: string;
@@ -32,6 +33,7 @@ interface UITextEntry {
 
 const UI_TEXT: Record<string, UITextEntry> = {
   es: {
+    homeLabel: "Inicio",
     howTo: (name) => `Cómo usar ${name} en 3 pasos sencillos`,
     faq: "Preguntas Frecuentes",
     related: "Explorar más herramientas PDF",
@@ -48,6 +50,7 @@ const UI_TEXT: Record<string, UITextEntry> = {
     },
   },
   fr: {
+    homeLabel: "Accueil",
     howTo: (name) => `Comment utiliser ${name} en 3 étapes simples`,
     faq: "Foire Aux Questions",
     related: "Explorer d'autres outils PDF",
@@ -64,14 +67,24 @@ const UI_TEXT: Record<string, UITextEntry> = {
     },
   },
   id: {
+    homeLabel: "Beranda",
     howTo: (name) => `Cara menggunakan ${name} dalam 3 langkah mudah`,
     faq: "Pertanyaan yang Sering Diajukan",
     related: "Jelajahi Alat PDF Lainnya",
     availableLanguages: "Tersedia dalam bahasa lain",
     trustBadge: "100% di perangkat • Aman & Privat",
     steps: ["1. Unggah", "2. Konfigurasi", "3. Unduh"],
+    benefits: {
+      instantTitle: "Eksekusi Instan di Browser",
+      instantDesc: "Berjalan langsung di browser Anda menggunakan WebAssembly tanpa latensi dan tanpa antrean server.",
+      privacyTitle: "100% Privasi Terjamin",
+      privacyDesc: "File Anda tidak pernah meninggalkan perangkat Anda. Diproses lokal dengan keamanan penuh tanpa unggahan.",
+      freeTitle: "Gratis Selamanya",
+      freeDesc: "Tanpa watermark tersembunyi, tanpa wajib daftar, dan tanpa batasan untuk alur kerja PDF harian.",
+    },
   },
   "pt-br": {
+    homeLabel: "Início",
     howTo: (name) => `Como usar ${name} em 3 passos simples`,
     faq: "Perguntas Frequentes",
     related: "Explorar mais ferramentas PDF",
@@ -88,60 +101,123 @@ const UI_TEXT: Record<string, UITextEntry> = {
     },
   },
   hi: {
+    homeLabel: "होम",
     howTo: (name) => `3 आसान चरणों में ${name} का उपयोग कैसे करें`,
     faq: "अक्सर पूछे जाने वाले प्रश्न",
     related: "अन्य PDF टूल्स देखें",
     availableLanguages: "अन्य भाषाओं में उपलब्ध",
     trustBadge: "100% डिवाइस पर • सुरक्षित और निजी",
     steps: ["1. अपलोड करें", "2. कॉन्फ़िगर करें", "3. डाउनलोड करें"],
+    benefits: {
+      instantTitle: "ब्राउज़र में तुरंत प्रोसेसिंग",
+      instantDesc: "बिना किसी देरी के तुरंत कार्य करने के लिए WebAssembly के साथ सीधे आपके ब्राउज़र में चलता है।",
+      privacyTitle: "100% गोपनीयता की गारंटी",
+      privacyDesc: "आपकी फाइलें कभी भी आपके डिवाइस से बाहर नहीं जातीं और किसी बाहरी सर्वर पर सेव नहीं होतीं।",
+      freeTitle: "हमेशा के लिए मुफ़्त",
+      freeDesc: "बिना किसी छिपे वॉटरमार्क, बिना साइन-अप और दैनिक PDF कार्यों पर बिना किसी सीमा के उपयोग करें।",
+    },
   },
   vi: {
+    homeLabel: "Trang chủ",
     howTo: (name) => `Cách sử dụng ${name} trong 3 bước đơn giản`,
     faq: "Câu hỏi thường gặp",
     related: "Khám phá thêm công cụ PDF",
     availableLanguages: "Có sẵn bằng các ngôn ngữ khác",
     trustBadge: "100% trên thiết bị • An toàn & Bảo mật",
     steps: ["1. Tải lên", "2. Thiết lập", "3. Tải xuống"],
+    benefits: {
+      instantTitle: "Xử lý Tức thì trên Trình duyệt",
+      instantDesc: "Chạy trực tiếp trong trình duyệt với công nghệ WebAssembly cho tốc độ tức thì không độ trễ.",
+      privacyTitle: "Bảo mật & Riêng tư 100%",
+      privacyDesc: "Tệp của bạn không bao giờ rời khỏi thiết bị, không lưu trữ hay lập chỉ mục trên máy chủ từ xa.",
+      freeTitle: "Miễn phí Mãi mãi",
+      freeDesc: "Không đóng dấu chìm ẩn, không bắt buộc đăng ký và không giới hạn cho các tác vụ PDF hằng ngày.",
+    },
   },
   ru: {
+    homeLabel: "Главная",
     howTo: (name) => `Как использовать ${name} за 3 простых шага`,
     faq: "Часто задаваемые вопросы",
     related: "Другие инструменты PDF",
     availableLanguages: "Доступно на других языках",
     trustBadge: "100% на устройстве • Безопасно и конфиденциально",
     steps: ["1. Загрузить", "2. Настроить", "3. Скачать"],
+    benefits: {
+      instantTitle: "Мгновенная обработка в браузере",
+      instantDesc: "Работает прямо в вашем браузере на базе WebAssembly без задержек и ожидания очередей на сервере.",
+      privacyTitle: "100% гарантия конфиденциальности",
+      privacyDesc: "Ваши файлы не покидают устройство и не загружаются на внешние серверы.",
+      freeTitle: "Бесплатно навсегда",
+      freeDesc: "Никаких скрытых водяных знаков, обязательной регистрации и ограничений на повседневную работу с PDF.",
+    },
   },
   ar: {
+    homeLabel: "الرئيسية",
     howTo: (name) => `كيفية استخدام ${name} في 3 خطوات بسيطة`,
     faq: "الأسئلة الشائعة",
     related: "استكشف المزيد من أدوات PDF",
     availableLanguages: "متوفر بلغات أخرى",
     trustBadge: "100% على جهازك • آمن وخاص بالكامل",
     steps: ["1. رفع الملف", "2. ضبط الإعدادات", "3. تحميل"],
+    benefits: {
+      instantTitle: "معالجة فورية داخل المتصفح",
+      instantDesc: "يعمل مباشرة داخل متصفحك عبر WebAssembly لمعالجة فورية دون أي تأخير.",
+      privacyTitle: "خصوصية مضمونة 100%",
+      privacyDesc: "ملفاتك لا تغادر جهازك أبداً ولا يتم تخزينها أو قراءتها على خوادم خارجية.",
+      freeTitle: "مجاني بالكامل للأبد",
+      freeDesc: "بدون علامات مائية مخفية، وبدون تسجيل إجباري، وبدون قيود على مهام PDF اليومية.",
+    },
   },
   ja: {
+    homeLabel: "ホーム",
     howTo: (name) => `3つの簡単なステップで${name}を使用する方法`,
     faq: "よくある質問",
     related: "その他のPDFツール",
     availableLanguages: "他の言語で利用可能",
     trustBadge: "100%デバイス上で処理 • 安全でプライベート",
     steps: ["1. アップロード", "2. 設定", "3. ダウンロード"],
+    benefits: {
+      instantTitle: "ブラウザ上で即座に実行",
+      instantDesc: "WebAssemblyによりブラウザ内で直接動作し、待ち時間ゼロで高速に処理します。",
+      privacyTitle: "100%プライバシー保護",
+      privacyDesc: "ファイルが外部サーバーへ送信・保存されることは一切なく、デバイス内で完結します。",
+      freeTitle: "ずっと無料で利用可能",
+      freeDesc: "透かしなし・登録不要で、毎日のPDF作業を制限なく快適に行えます。",
+    },
   },
   tr: {
+    homeLabel: "Ana Sayfa",
     howTo: (name) => `3 Kolay Adımda ${name} Nasıl Kullanılır`,
     faq: "Sıkça Sorulan Sorular",
     related: "Daha Fazla PDF Aracını Keşfedin",
     availableLanguages: "Diğer dillerde mevcuttur",
     trustBadge: "%100 Cihazınızda • Güvenli ve Gizli",
     steps: ["1. Yükle", "2. Yapılandır", "3. İndir"],
+    benefits: {
+      instantTitle: "Tarayıcıda Anında İşlem",
+      instantDesc: "WebAssembly teknolojisiyle doğrudan tarayıcınızda gecikmesiz ve anında çalışır.",
+      privacyTitle: "%100 Gizlilik Garantisi",
+      privacyDesc: "Dosyalarınız cihazınızdan asla çıkmaz, harici sunucularda depolanmaz veya incelenmez.",
+      freeTitle: "Sonsuza Dek Ücretsiz",
+      freeDesc: "Gizli filigran yok, zorunlu kayıt yok ve günlük PDF işlerinizde kısıtlama yok.",
+    },
   },
   de: {
+    homeLabel: "Startseite",
     howTo: (name) => `So verwenden Sie ${name} in 3 einfachen Schritten`,
     faq: "Häufig gestellte Fragen",
     related: "Weitere PDF-Tools entdecken",
     availableLanguages: "In anderen Sprachen verfügbar",
     trustBadge: "100% auf dem Gerät • Sicher und privat",
     steps: ["1. Hochladen", "2. Konfigurieren", "3. Herunterladen"],
+    benefits: {
+      instantTitle: "Sofortige Verarbeitung im Browser",
+      instantDesc: "Läuft dank WebAssembly direkt in Ihrem Browser – ohne Wartezeit und ohne Server-Upload.",
+      privacyTitle: "100% Datenschutz garantiert",
+      privacyDesc: "Ihre Dateien verlassen niemals Ihr Gerät und werden nicht auf fremden Servern gespeichert.",
+      freeTitle: "Dauerhaft kostenlos",
+      freeDesc: "Keine versteckten Wasserzeichen, keine Registrierungspflicht und keine Limits im Alltag.",
+    },
   },
 };
 
@@ -157,13 +233,22 @@ export default function ToolPageLayout({ tool, locale }: ToolPageLayoutProps) {
   const howToSteps = locInfo?.howTo || tool.howTo;
   const faqList = locInfo?.faq || tool.seo.faq;
 
-  const ui = (locKey && UI_TEXT[locKey]) || {
+  const ui: UITextEntry = (locKey && UI_TEXT[locKey]) || {
+    homeLabel: "Home",
     howTo: (name: string) => `How to ${name} in 3 Simple Steps`,
     faq: "Frequently Asked Questions",
     related: "Explore More PDF Tools",
     availableLanguages: "Available in other languages",
     trustBadge: "100% On-Device • HIPAA, CCPA & FERPA Safe",
     steps: ["1. Upload", "2. Configure", "3. Download"],
+    benefits: {
+      instantTitle: "Instant Browser Execution",
+      instantDesc: "Runs directly inside your browser with WebAssembly for zero latency and instant processing.",
+      privacyTitle: "100% Privacy Guaranteed",
+      privacyDesc: "Your files are not stored, read, or indexed. Protected with TLS 1.3 encryption.",
+      freeTitle: "Free Forever",
+      freeDesc: "No hidden watermarks, no mandatory signups, and no limits on essential everyday PDF workflows.",
+    },
   };
 
   const [stage, setStage] = useState<"upload" | "workspace" | "result">("upload");
@@ -216,11 +301,11 @@ export default function ToolPageLayout({ tool, locale }: ToolPageLayoutProps) {
         {/* Breadcrumb & Step Progress Stepper */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8">
           <nav className="flex items-center gap-1.5 text-xs font-semibold text-slate-400">
-            <Link href="/" className="hover:text-slate-600">Home</Link>
+            <Link href="/" className="hover:text-slate-600">{ui.homeLabel}</Link>
             <ChevronRight className="w-3 h-3 rtl:rotate-180" />
             <span className="capitalize">{tool.category.replace("-", " ")}</span>
             <ChevronRight className="w-3 h-3 rtl:rotate-180" />
-            <span className="text-slate-800 font-bold">{tool.name}</span>
+            <span className="text-slate-800 font-bold">{displayName}</span>
           </nav>
 
           {/* 3-Step Progress Indicator */}
@@ -467,20 +552,29 @@ export default function ToolPageLayout({ tool, locale }: ToolPageLayoutProps) {
             {ui.related}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-            {relatedTools.map((rel) => (
-              <Link
-                key={rel.id}
-                href={`/${rel.slug}`}
-                className="p-6 rounded-3xl bg-white border border-slate-200/80 hover:border-brand-300 hover:shadow-lg transition-all group"
-              >
-                <h3 className="font-extrabold text-slate-800 text-sm group-hover:text-brand-600 transition-colors mb-1.5">
-                  {rel.name}
-                </h3>
-                <p className="text-xs text-slate-500 font-medium line-clamp-2 leading-relaxed">
-                  {rel.shortDescription}
-                </p>
-              </Link>
-            ))}
+            {relatedTools.map((rel) => {
+              const relLoc =
+                locKey && rel.localized
+                  ? Object.entries(rel.localized).find(([k]) => k.toLowerCase() === locKey)?.[1]
+                  : undefined;
+              const relHref = relLoc?.reviewed ? `/${locKey}/${relLoc.slug}` : `/${rel.slug}`;
+              const relName = relLoc?.name || rel.name;
+              const relDesc = relLoc?.description || rel.shortDescription;
+              return (
+                <Link
+                  key={rel.id}
+                  href={relHref}
+                  className="p-6 rounded-3xl bg-white border border-slate-200/80 hover:border-brand-300 hover:shadow-lg transition-all group"
+                >
+                  <h3 className="font-extrabold text-slate-800 text-sm group-hover:text-brand-600 transition-colors mb-1.5">
+                    {relName}
+                  </h3>
+                  <p className="text-xs text-slate-500 font-medium line-clamp-2 leading-relaxed">
+                    {relDesc}
+                  </p>
+                </Link>
+              );
+            })}
           </div>
         </section>
       )}

@@ -1,4 +1,6 @@
 import assert from "node:assert";
+import fs from "node:fs";
+import path from "node:path";
 import { PDFDocument, rgb, StandardFonts } from "pdf-lib";
 import { mergePDFs } from "../lib/pdf/client-merge";
 import { splitPDFByRanges, extractAllPages, parsePageRanges } from "../lib/pdf/client-split";
@@ -427,6 +429,7 @@ async function runTests() {
   console.log("  ✓ Verified active status for /vi/danh-so-trang-pdf, /ru/razdelit-pdf, /vi/cat-file-pdf, and /ar/taqsim-pdf");
 
   let totalReviewedLocalized = 0;
+  const expectedFooterPaths: string[] = [];
   for (const tool of TOOLS) {
     if (tool.localized) {
       for (const [locale, info] of Object.entries(tool.localized)) {
@@ -435,15 +438,42 @@ async function runTests() {
           assert.ok(info.slug.length > 0, `Localized tool ${tool.id} [${locale}] missing slug`);
           assert.ok(info.name.length > 0, `Localized tool ${tool.id} [${locale}] missing name`);
           assert.ok(info.description.length > 0, `Localized tool ${tool.id} [${locale}] missing description`);
+          assert.ok(
+            info.howTo && info.howTo.length === 3,
+            `Localized tool ${tool.id} [${locale}] must have 3 native howTo steps`
+          );
+          assert.ok(
+            info.faq && info.faq.length >= 2,
+            `Localized tool ${tool.id} [${locale}] must have at least 2 native FAQs`
+          );
+          expectedFooterPaths.push(`/${locale.toLowerCase()}/${info.slug}`);
         }
       }
     }
   }
-  assert.ok(totalReviewedLocalized >= 50, `Expected at least 50 reviewed localized tools, found ${totalReviewedLocalized}`);
-  console.log(`  ✓ Content quality verified across ${TOOLS.length} tools and ${totalReviewedLocalized} reviewed localized routes`);
+  assert.strictEqual(totalReviewedLocalized, 82, `Expected 82 reviewed localized tools, found ${totalReviewedLocalized}`);
+  console.log(`  ✓ Content quality & native howTo/FAQ verified across ${TOOLS.length} tools and ${totalReviewedLocalized} reviewed localized routes`);
+
+  // 28. Internal Linking & Metadata Integrity Test
+  console.log("28. Testing Footer i18n links and clean metadata titles...");
+  const footerContent = fs.readFileSync(path.join(process.cwd(), "components", "Footer.tsx"), "utf8");
+  for (const locPath of expectedFooterPaths) {
+    assert.ok(footerContent.includes(`"${locPath}"`), `Footer.tsx missing internal link to ${locPath}`);
+  }
+  for (const metaFile of [
+    "app/about/page.tsx",
+    "app/privacy/page.tsx",
+    "app/terms/page.tsx",
+    "app/contact/layout.tsx",
+    "app/pricing/layout.tsx",
+  ]) {
+    const src = fs.readFileSync(path.join(process.cwd(), metaFile), "utf8");
+    assert.ok(!src.includes("| PDF Pagenio"), `${metaFile} should not hardcode "| PDF Pagenio" (template handles it)`);
+  }
+  console.log(`  ✓ All ${expectedFooterPaths.length} localized routes linked in Footer.tsx and 0 duplicate metadata titles`);
 
   console.log("\n=========================================");
-  console.log("  ALL 27 TESTS PASSED! (PDF + REDIRECTS + SEO) ");
+  console.log("  ALL 28 TESTS PASSED! (PDF + REDIRECTS + SEO) ");
   console.log("=========================================\n");
 }
 

@@ -14,7 +14,15 @@ import {
   Sparkles,
 } from "lucide-react";
 import Logo from "@/components/Logo";
-import { CATEGORIES, TOOLS, getToolsByCategory, getToolBySlug } from "@/lib/tools";
+import { CATEGORIES, TOOLS, Tool, getToolsByCategory, getToolBySlug } from "@/lib/tools";
+
+function getLocalizedHref(tool: Tool | null | undefined, code: string, fallback: string): string {
+  if (!tool?.localized) return fallback;
+  const entry = Object.entries(tool.localized).find(
+    ([k]) => k.toLowerCase() === code.toLowerCase()
+  )?.[1];
+  return entry?.reviewed ? `/${code.toLowerCase()}/${entry.slug}` : fallback;
+}
 
 export default function Header() {
   const pathname = usePathname();
@@ -57,27 +65,57 @@ export default function Header() {
     {
       code: "es",
       label: "Español",
-      href: activeTool?.localized?.es?.slug ? `/es/${activeTool.localized.es.slug}` : "/es/unir-pdf",
+      href: getLocalizedHref(activeTool, "es", "/es/unir-pdf"),
     },
     {
       code: "fr",
       label: "Français",
-      href: activeTool?.localized?.fr?.slug ? `/fr/${activeTool.localized.fr.slug}` : "/fr/fusionner-pdf",
+      href: getLocalizedHref(activeTool, "fr", "/fr/fusionner-pdf"),
     },
     {
       code: "id",
       label: "Bahasa Indonesia",
-      href: activeTool?.localized?.id?.slug ? `/id/${activeTool.localized.id.slug}` : "/id/gabungkan-pdf",
+      href: getLocalizedHref(activeTool, "id", "/id/gabungkan-pdf"),
     },
     {
       code: "pt-br",
       label: "Português (BR)",
-      href: activeTool?.localized?.["pt-br"]?.slug ? `/pt-br/${activeTool.localized["pt-br"].slug}` : "/pt-br/juntar-pdf",
+      href: getLocalizedHref(activeTool, "pt-br", "/pt-br/juntar-pdf"),
     },
     {
       code: "hi",
       label: "हिन्दी",
-      href: activeTool?.localized?.hi?.slug ? `/hi/${activeTool.localized.hi.slug}` : "/hi/merge-pdf",
+      href: getLocalizedHref(activeTool, "hi", "/hi/merge-pdf"),
+    },
+    {
+      code: "vi",
+      label: "Tiếng Việt",
+      href: getLocalizedHref(activeTool, "vi", "/vi/gop-file-pdf"),
+    },
+    {
+      code: "ru",
+      label: "Русский",
+      href: getLocalizedHref(activeTool, "ru", "/ru/obedinit-pdf"),
+    },
+    {
+      code: "ar",
+      label: "العربية",
+      href: getLocalizedHref(activeTool, "ar", "/ar/damj-pdf"),
+    },
+    {
+      code: "ja",
+      label: "日本語",
+      href: getLocalizedHref(activeTool, "ja", "/ja/pdf-ketsugo"),
+    },
+    {
+      code: "tr",
+      label: "Türkçe",
+      href: getLocalizedHref(activeTool, "tr", "/tr/pdf-birlestir"),
+    },
+    {
+      code: "de",
+      label: "Deutsch",
+      href: getLocalizedHref(activeTool, "de", "/de/pdf-zusammenfuegen"),
     },
   ];
 

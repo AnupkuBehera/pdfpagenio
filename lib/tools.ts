@@ -1,3 +1,5 @@
+import { getLocalizedToolCopy } from "./i18n-tool-copy";
+
 export type ToolCategory =
   | "organize"
   | "optimize"
@@ -1414,6 +1416,19 @@ export const TOOLS: Tool[] = [
     ]
   }
 ];
+
+for (const tool of TOOLS) {
+  if (!tool.localized) continue;
+  for (const [locale, locInfo] of Object.entries(tool.localized)) {
+    if (!locInfo.howTo || !locInfo.faq) {
+      const enriched = getLocalizedToolCopy(tool.id, locale, locInfo.name);
+      if (enriched) {
+        locInfo.howTo = locInfo.howTo || enriched.howTo;
+        locInfo.faq = locInfo.faq || enriched.faq;
+      }
+    }
+  }
+}
 
 export function getToolBySlug(slug: string): Tool | undefined {
   return TOOLS.find((t) => t.slug === slug || Object.values(t.localized || {}).some((l) => l.slug === slug));

@@ -94,6 +94,12 @@ export default function Footer() {
                   <Link href="/es/numerar-paginas-pdf" className="hover:text-white transition-colors">Numerar Páginas</Link>
                   <span>•</span>
                   <Link href="/es/rotar-pdf" className="hover:text-white transition-colors">Rotar PDF</Link>
+                  <span>•</span>
+                  <Link href="/es/proteger-pdf" className="hover:text-white transition-colors">Proteger PDF</Link>
+                  <span>•</span>
+                  <Link href="/es/convertir-jpg-a-pdf" className="hover:text-white transition-colors">JPG a PDF</Link>
+                  <span>•</span>
+                  <Link href="/es/convertir-pdf-a-jpg" className="hover:text-white transition-colors">PDF a JPG</Link>
                 </span>
               </div>
               <div>
@@ -113,6 +119,10 @@ export default function Footer() {
                   <span>•</span>
                   <Link href="/fr/pivoter-pdf" className="hover:text-white transition-colors">Pivoter PDF</Link>
                   <span>•</span>
+                  <Link href="/fr/proteger-pdf" className="hover:text-white transition-colors">Protéger PDF</Link>
+                  <span>•</span>
+                  <Link href="/fr/jpg-en-pdf" className="hover:text-white transition-colors">JPG en PDF</Link>
+                  <span>•</span>
                   <Link href="/fr/pdf-en-jpg" className="hover:text-white transition-colors">PDF en JPG</Link>
                 </span>
               </div>
@@ -123,6 +133,8 @@ export default function Footer() {
                   <span>•</span>
                   <Link href="/id/kompres-pdf" className="hover:text-white transition-colors">Kompres PDF</Link>
                   <span>•</span>
+                  <Link href="/id/kompres-pdf-ke-200kb" className="hover:text-white transition-colors">Kompres ke 200KB</Link>
+                  <span>•</span>
                   <Link href="/id/kompres-pdf-ke-100kb" className="hover:text-white transition-colors">Kompres ke 100KB</Link>
                   <span>•</span>
                   <Link href="/id/kompres-pdf-untuk-formulir" className="hover:text-white transition-colors">Kompres untuk Formulir</Link>
@@ -132,6 +144,8 @@ export default function Footer() {
                   <Link href="/id/tanda-tangani-pdf" className="hover:text-white transition-colors">Tanda Tangani PDF</Link>
                   <span>•</span>
                   <Link href="/id/buka-kunci-pdf" className="hover:text-white transition-colors">Buka Kunci PDF</Link>
+                  <span>•</span>
+                  <Link href="/id/kunci-pdf" className="hover:text-white transition-colors">Kunci PDF</Link>
                   <span>•</span>
                   <Link href="/id/nomor-halaman-pdf" className="hover:text-white transition-colors">Nomor Halaman</Link>
                   <span>•</span>
@@ -149,6 +163,8 @@ export default function Footer() {
                   <span>•</span>
                   <Link href="/pt-br/comprimir-pdf" className="hover:text-white transition-colors">Comprimir PDF</Link>
                   <span>•</span>
+                  <Link href="/pt-br/comprimir-pdf-para-200kb" className="hover:text-white transition-colors">Comprimir para 200KB</Link>
+                  <span>•</span>
                   <Link href="/pt-br/comprimir-pdf-para-100kb" className="hover:text-white transition-colors">Comprimir para 100KB</Link>
                   <span>•</span>
                   <Link href="/pt-br/comprimir-pdf-para-formulario" className="hover:text-white transition-colors">Comprimir para Formulário</Link>
@@ -164,6 +180,10 @@ export default function Footer() {
                   <Link href="/pt-br/numerar-paginas-pdf" className="hover:text-white transition-colors">Numerar Páginas</Link>
                   <span>•</span>
                   <Link href="/pt-br/girar-pdf" className="hover:text-white transition-colors">Girar PDF</Link>
+                  <span>•</span>
+                  <Link href="/pt-br/converter-jpg-em-pdf" className="hover:text-white transition-colors">JPG para PDF</Link>
+                  <span>•</span>
+                  <Link href="/pt-br/converter-pdf-em-jpg" className="hover:text-white transition-colors">PDF para JPG</Link>
                 </span>
               </div>
               <div>
@@ -171,7 +191,11 @@ export default function Footer() {
                 <span className="space-x-2">
                   <Link href="/hi/merge-pdf" className="hover:text-white transition-colors">मर्ज PDF</Link>
                   <span>•</span>
+                  <Link href="/hi/compress-pdf" className="hover:text-white transition-colors">कंप्रेस PDF</Link>
+                  <span>•</span>
                   <Link href="/hi/compress-pdf-to-200kb" className="hover:text-white transition-colors">200KB तक कंप्रेस</Link>
+                  <span>•</span>
+                  <Link href="/hi/compress-pdf-to-100kb" className="hover:text-white transition-colors">100KB तक कंप्रेस</Link>
                   <span>•</span>
                   <Link href="/hi/compress-pdf-for-online-form" className="hover:text-white transition-colors">फॉर्म के लिए कंप्रेस</Link>
                   <span>•</span>
@@ -181,6 +205,8 @@ export default function Footer() {
                   <span>•</span>
                   <Link href="/hi/unlock-pdf" className="hover:text-white transition-colors">अनलॉक PDF</Link>
                   <span>•</span>
+                  <Link href="/hi/protect-pdf" className="hover:text-white transition-colors">प्रोटेक्ट PDF</Link>
+                  <span>•</span>
                   <Link href="/hi/rotate-pdf" className="hover:text-white transition-colors">रोटेट PDF</Link>
                   <span>•</span>
                   <Link href="/hi/add-page-numbers" className="hover:text-white transition-colors">पेज नंबर जोड़ें</Link>
@@ -188,6 +214,60 @@ export default function Footer() {
                   <Link href="/hi/jpg-to-pdf" className="hover:text-white transition-colors">JPG से PDF</Link>
                   <span>•</span>
                   <Link href="/hi/pdf-to-jpg" className="hover:text-white transition-colors">PDF से JPG</Link>
+                </span>
+              </div>
+              <div>
+                <span className="font-semibold text-slate-300 mr-2">Tiếng Việt:</span>
+                <span className="space-x-2">
+                  <Link href="/vi/gop-file-pdf" className="hover:text-white transition-colors">Gộp PDF</Link>
+                  <span>•</span>
+                  <Link href="/vi/cat-file-pdf" className="hover:text-white transition-colors">Cắt PDF</Link>
+                  <span>•</span>
+                  <Link href="/vi/nen-file-pdf" className="hover:text-white transition-colors">Nén PDF</Link>
+                  <span>•</span>
+                  <Link href="/vi/chuyen-jpg-sang-pdf" className="hover:text-white transition-colors">JPG sang PDF</Link>
+                  <span>•</span>
+                  <Link href="/vi/chuyen-pdf-sang-jpg" className="hover:text-white transition-colors">PDF sang JPG</Link>
+                  <span>•</span>
+                  <Link href="/vi/xoay-file-pdf" className="hover:text-white transition-colors">Xoay PDF</Link>
+                  <span>•</span>
+                  <Link href="/vi/danh-so-trang-pdf" className="hover:text-white transition-colors">Đánh số trang</Link>
+                  <span>•</span>
+                  <Link href="/vi/mo-khoa-file-pdf" className="hover:text-white transition-colors">Mở khóa PDF</Link>
+                  <span>•</span>
+                  <Link href="/vi/khoa-file-pdf" className="hover:text-white transition-colors">Khóa PDF</Link>
+                  <span>•</span>
+                  <Link href="/vi/ky-ten-file-pdf" className="hover:text-white transition-colors">Ký tên PDF</Link>
+                </span>
+              </div>
+              <div>
+                <span className="font-semibold text-slate-300 mr-2">Global Editions:</span>
+                <span className="space-x-2">
+                  <Link href="/ru/obedinit-pdf" className="hover:text-white transition-colors">Объединить PDF</Link>
+                  <span>•</span>
+                  <Link href="/ru/razdelit-pdf" className="hover:text-white transition-colors">Разделить PDF</Link>
+                  <span>•</span>
+                  <Link href="/ru/szhat-pdf" className="hover:text-white transition-colors">Сжать PDF</Link>
+                  <span>•</span>
+                  <Link href="/ar/damj-pdf" className="hover:text-white transition-colors">دمج PDF</Link>
+                  <span>•</span>
+                  <Link href="/ar/taqsim-pdf" className="hover:text-white transition-colors">تقسيم PDF</Link>
+                  <span>•</span>
+                  <Link href="/ar/daght-pdf" className="hover:text-white transition-colors">ضغط PDF</Link>
+                  <span>•</span>
+                  <Link href="/ja/pdf-ketsugo" className="hover:text-white transition-colors">PDF 結合</Link>
+                  <span>•</span>
+                  <Link href="/ja/pdf-bunkatsu" className="hover:text-white transition-colors">PDF 分割</Link>
+                  <span>•</span>
+                  <Link href="/ja/pdf-asshuku" className="hover:text-white transition-colors">PDF 圧縮</Link>
+                  <span>•</span>
+                  <Link href="/tr/pdf-birlestir" className="hover:text-white transition-colors">PDF Birleştir</Link>
+                  <span>•</span>
+                  <Link href="/tr/pdf-ayirma" className="hover:text-white transition-colors">PDF Ayırma</Link>
+                  <span>•</span>
+                  <Link href="/tr/pdf-sikistirma" className="hover:text-white transition-colors">PDF Sıkıştırma</Link>
+                  <span>•</span>
+                  <Link href="/de/pdf-zusammenfuegen" className="hover:text-white transition-colors">PDF zusammenfügen</Link>
                 </span>
               </div>
             </div>

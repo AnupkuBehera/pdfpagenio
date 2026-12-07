@@ -133,12 +133,29 @@ export default async function CatchAllToolPage({ params }: CatchAllProps) {
     ? `https://pdfpagenio.com/${locale}/${slug[1]}`
     : `https://pdfpagenio.com/${tool.slug}`;
 
+  const schemaLocale = locale === "pt-br" ? "pt-BR" : locale || "en";
+  const schemaLabels: Record<string, { home: string; step: string }> = {
+    es: { home: "Inicio", step: "Paso" },
+    fr: { home: "Accueil", step: "Étape" },
+    id: { home: "Beranda", step: "Langkah" },
+    "pt-br": { home: "Início", step: "Passo" },
+    hi: { home: "होम", step: "चरण" },
+    vi: { home: "Trang chủ", step: "Bước" },
+    ru: { home: "Главная", step: "Шаг" },
+    ar: { home: "الرئيسية", step: "الخطوة" },
+    ja: { home: "ホーム", step: "ステップ" },
+    tr: { home: "Ana Sayfa", step: "Adım" },
+    de: { home: "Startseite", step: "Schritt" },
+  };
+  const labels = (locale && schemaLabels[locale]) || { home: "Home", step: "Step" };
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "SoftwareApplication",
         name: displayName,
+        inLanguage: schemaLocale,
         operatingSystem: "All",
         applicationCategory: "UtilitiesApplication",
         offers: {
@@ -157,12 +174,13 @@ export default async function CatchAllToolPage({ params }: CatchAllProps) {
       },
       {
         "@type": "HowTo",
+        inLanguage: schemaLocale,
         name: locale ? `${displayName} - PDF Pagenio` : `How to ${tool.name} online for free`,
         description: locInfo?.description || tool.shortDescription,
         step: (locInfo?.howTo || tool.howTo).map((stepText, idx) => ({
           "@type": "HowToStep",
           position: idx + 1,
-          name: `Step ${idx + 1}`,
+          name: `${labels.step} ${idx + 1}`,
           text: stepText,
           url: `${pageUrl}#step-${idx + 1}`,
         })),
@@ -173,7 +191,7 @@ export default async function CatchAllToolPage({ params }: CatchAllProps) {
           {
             "@type": "ListItem",
             position: 1,
-            name: "Home",
+            name: labels.home,
             item: "https://pdfpagenio.com",
           },
           {
@@ -188,6 +206,7 @@ export default async function CatchAllToolPage({ params }: CatchAllProps) {
         ? [
             {
               "@type": "FAQPage",
+              inLanguage: schemaLocale,
               mainEntity: (locInfo?.faq || tool.seo.faq).map((item) => ({
                 "@type": "Question",
                 name: item.question,
