@@ -73,6 +73,9 @@ export const metadata: Metadata = {
   verification: {
     google: "google-site-verification-token",
   },
+  other: {
+    "google-adsense-account": "ca-pub-7950314044956492",
+  },
 };
 
 const globalJsonLd = {
@@ -124,6 +127,12 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(globalJsonLd) }}
+        />
+        {/* Google AdSense */}
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950314044956492"
+          crossOrigin="anonymous"
         />
         {/* Google tag (gtag.js) */}
         <script

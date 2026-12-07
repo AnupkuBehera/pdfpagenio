@@ -1,4 +1,3 @@
 # Google AdSense Authorized Digital Sellers (ads.txt) for pdfpagenio.com
-# Replace pub-0000000000000000 with your actual Google AdSense Publisher ID once approved
-google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+google.com, pub-7950314044956492, DIRECT, f08c47fec0942fa0
 

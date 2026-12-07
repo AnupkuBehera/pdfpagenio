@@ -51,7 +51,7 @@ export default function AdSlot({
             ref={adRef}
             className="adsbygoogle"
             style={{ display: "block", minHeight: "90px" }}
-            data-ad-client="ca-pub-0000000000000000" // Replace with your Publisher ID
+            data-ad-client="ca-pub-7950314044956492"
             data-ad-slot={slotId}
             data-ad-format={format}
             data-full-width-responsive={responsive ? "true" : "false"}
